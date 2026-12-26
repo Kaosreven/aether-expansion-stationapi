@@ -1,7 +1,7 @@
 package io.github.kaosreven.aetherex.client.gui;
 
 import com.matthewperiut.aether.client.gui.GuiIncubator;
-import io.github.kaosreven.aetherex.blockentity.block.BlockEntityAdvancedIncubator;
+import io.github.kaosreven.aetherex.block.blockentity.BlockEntityAdvancedIncubator;
 import net.minecraft.entity.player.PlayerInventory;
 
 public class GuiAdvancedIncubator extends GuiIncubator {

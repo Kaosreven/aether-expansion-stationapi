@@ -18,8 +18,7 @@ public class ItemPhoenixPickaxe extends TemplatePickaxeItem {
 
     @Override
     public boolean postMine(ItemStack stack, int blockId, int x, int y, int z, LivingEntity miner) {
-        Block toBreak = BlockRegistry.INSTANCE.get(blockId);
-        if (!this.isSuitableFor(toBreak)) {
+        if (!this.isSuitableFor(BlockRegistry.INSTANCE.get(blockId))) {
             dropSmelted = false;
             return false;
         }

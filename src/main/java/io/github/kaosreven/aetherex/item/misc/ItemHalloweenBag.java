@@ -215,7 +215,7 @@ public class ItemHalloweenBag extends TemplateItem {
                             entityplayer.inventory.addStack(loot);
                             return itemstack;
                         case 12:
-                            loot = new ItemStack(AetherExItems.MoaArmor, 1, 0);
+                            loot = new ItemStack(AetherExItems.IronMoaArmor, 1);
                             entityplayer.inventory.addStack(loot);
                             return itemstack;
                     }
@@ -292,7 +292,7 @@ public class ItemHalloweenBag extends TemplateItem {
                             entityplayer.inventory.addStack(loot);
                             return itemstack;
                         case 14:
-                            loot = new ItemStack(AetherExItems.MoaArmor, 1, 2);
+                            loot = new ItemStack(AetherExItems.DiamondMoaArmor, 1);
                             entityplayer.inventory.addStack(loot);
                             return itemstack;
                     }

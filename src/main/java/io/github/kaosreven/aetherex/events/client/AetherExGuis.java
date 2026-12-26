@@ -1,6 +1,6 @@
 package io.github.kaosreven.aetherex.events.client;
 
-import io.github.kaosreven.aetherex.blockentity.block.BlockEntityAdvancedIncubator;
+import io.github.kaosreven.aetherex.block.blockentity.BlockEntityAdvancedIncubator;
 import io.github.kaosreven.aetherex.client.gui.GuiAdvancedIncubator;
 import io.github.kaosreven.aetherex.client.gui.GuiLoreBookshelf;
 import net.fabricmc.api.EnvType;
@@ -23,7 +23,7 @@ public class AetherExGuis {
     public void registerGuiHandlers(GuiHandlerRegistryEvent event) {
         GuiHandlerRegistry registry = event.registry;
         Registry.register(registry, NAMESPACE.id("advanced_incubator"), new GuiHandler((GuiHandler.ScreenFactoryNoMessage) this::openAdvancedIncubator, BlockEntityAdvancedIncubator::new));
-        //Registry.register(registry, Identifier.of(MOD_ID, "lore_bookshelf"), new GuiHandler((GuiHandler.ScreenFactoryNoMessage) this::openLorebookshelf, BlockEntityLoreBookshelf::new));
+        Registry.register(registry, NAMESPACE.id("openLoreBookshelf"), new GuiHandler((GuiHandler.ScreenFactoryNoMessage) this::openLoreBookshelf, () -> null));
     }
 
     @Environment(EnvType.CLIENT)
@@ -32,7 +32,7 @@ public class AetherExGuis {
     }
 
     @Environment(EnvType.CLIENT)
-    public HandledScreen openLorebookshelf(PlayerEntity player, Inventory inventoryBase) {
+    public HandledScreen openLoreBookshelf(PlayerEntity player, Inventory inventoryBase) {
         return new GuiLoreBookshelf(player.inventory, 0);
     }
 }

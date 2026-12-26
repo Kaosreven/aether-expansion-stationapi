@@ -6,8 +6,7 @@ import io.github.kaosreven.aetherex.block.LoreBookshelf;
 import io.github.kaosreven.aetherex.block.VoidLeaves;
 import io.github.kaosreven.aetherex.block.VoidLog;
 import io.github.kaosreven.aetherex.block.template.*;
-import io.github.kaosreven.aetherex.blockentity.block.BlockEntityAdvancedIncubator;
-import io.github.kaosreven.aetherex.blockentity.block.BlockEntityLoreBookshelf;
+import io.github.kaosreven.aetherex.block.blockentity.BlockEntityAdvancedIncubator;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.minecraft.block.Block;
 import net.minecraft.block.PressurePlateActivationRule;
@@ -114,6 +113,5 @@ public class AetherExBlocks {
     @EventListener
     public void registerTileEntities(BlockEntityRegisterEvent event) {
         event.register(NAMESPACE.id("advanced_incubator"), BlockEntityAdvancedIncubator.class);
-        event.register(NAMESPACE.id("lore_bookshelf"), BlockEntityLoreBookshelf.class);
     }
 }

@@ -11,121 +11,35 @@ public class VoidTreeFeature extends Feature {
 
     @Override
     public boolean generate(World world, Random random, int x, int y, int z) {
-        byte min = 60;
-        byte max = 100;
-        int yLevel = (new Random()).nextInt(max - min + 1) + min;
-            int tree;
-            int logX;
-            int logY;
-            for(tree = 0; tree < 15; ++tree) {
-                for(logX = 0; logX < 11; ++logX) {
-                    for(logY = 0; logY < 11; ++logY) {
-                        if(world.getBlockId(x + logX, yLevel - 5 + tree, z + logY) != 0) {
-                            return false;
-                        }
-                    }
-                }
-            }
-
-            for(tree = 0; tree < 9; ++tree) {
-                for(logX = 0; logX < 9; ++logX) {
-                    world.setBlock(x + tree, yLevel, z + logX, AetherBlocks.Grass.id);
-                }
-            }
-
-            for(tree = 0; tree < 7; ++tree) {
-                for(logX = 0; logX < 7; ++logX) {
-                    world.setBlock(x + tree + 1, yLevel - 1, z + logX + 1, AetherBlocks.Holystone.id);
-                }
-            }
-
-            for(tree = 0; tree < 5; ++tree) {
-                for(logX = 0; logX < 5; ++logX) {
-                    world.setBlock(x + tree + 2, yLevel - 2, z + logX + 2, AetherBlocks.Holystone.id);
-                }
-            }
-
-            for(tree = 0; tree < 3; ++tree) {
-                for(logX = 0; logX < 3; ++logX) {
-                    world.setBlock(x + tree + 3, yLevel - 3, z + logX + 3, AetherBlocks.Holystone.id);
-                }
-            }
-
-            world.setBlock(x + 4, yLevel - 4, z + 4, AetherBlocks.Holystone.id);
-
-            for(tree = 0; tree < 6; ++tree) {
-                logX = x + 4;
-                logY = yLevel + 1 + tree;
-                int logZ = z + 4;
-                int leave;
-                int leave2;
-                if(tree == 3) {
-                    for(leave = 0; leave < 3; ++leave) {
-                        for(leave2 = 0; leave2 < 3; ++leave2) {
-                            world.setBlock(logX + leave, logY, logZ + leave2, AetherExBlocks.VoidLeaves.id);
-                            world.setBlock(logX - leave, logY, logZ + leave2, AetherExBlocks.VoidLeaves.id);
-                            world.setBlock(logX + leave, logY, logZ - leave2, AetherExBlocks.VoidLeaves.id);
-                            world.setBlock(logX - leave, logY, logZ - leave2, AetherExBlocks.VoidLeaves.id);
-                        }
-                    }
-                }
-
-                if(tree == 5) {
-                    leave = 0;
-
-                    while(true) {
-                        if(leave >= 4) {
-                            world.setBlock(logX + 3, logY, logZ + 3, 0);
-                            world.setBlock(logX + 3, logY, logZ + 2, 0);
-                            world.setBlock(logX + 2, logY, logZ + 3, 0);
-                            world.setBlock(logX - 3, logY, logZ - 3, 0);
-                            world.setBlock(logX - 3, logY, logZ - 2, 0);
-                            world.setBlock(logX - 2, logY, logZ - 3, 0);
-                            world.setBlock(logX - 3, logY, logZ + 3, 0);
-                            world.setBlock(logX - 3, logY, logZ + 2, 0);
-                            world.setBlock(logX - 2, logY, logZ + 3, 0);
-                            world.setBlock(logX + 3, logY, logZ - 3, 0);
-                            world.setBlock(logX + 3, logY, logZ - 2, 0);
-                            world.setBlock(logX + 2, logY, logZ - 3, 0);
-                            break;
-                        }
-
-                        for(leave2 = 0; leave2 < 4; ++leave2) {
-                            world.setBlock(logX + leave, logY, logZ + leave2, AetherExBlocks.VoidLeaves.id);
-                            world.setBlock(logX - leave, logY, logZ + leave2, AetherExBlocks.VoidLeaves.id);
-                            world.setBlock(logX + leave, logY, logZ - leave2, AetherExBlocks.VoidLeaves.id);
-                            world.setBlock(logX - leave, logY, logZ - leave2, AetherExBlocks.VoidLeaves.id);
-                        }
-
-                        ++leave;
-                    }
-                }
-
-                if(tree == 1) {
-                    for(leave = 0; leave < 2; ++leave) {
-                        for(leave2 = 0; leave2 < 2; ++leave2) {
-                            world.setBlock(logX + leave, logY, logZ + leave2, AetherExBlocks.VoidLeaves.id);
-                            world.setBlock(logX - leave, logY, logZ + leave2, AetherExBlocks.VoidLeaves.id);
-                            world.setBlock(logX + leave, logY, logZ - leave2, AetherExBlocks.VoidLeaves.id);
-                            world.setBlock(logX - leave, logY, logZ - leave2, AetherExBlocks.VoidLeaves.id);
-                        }
-                    }
-                }
-
-                world.setBlock(logX, logY, logZ, AetherExBlocks.VoidWood.id, 0);
-                if(tree == 5) {
-                    for(leave = 0; leave < 2; ++leave) {
-                        for(leave2 = 0; leave2 < 2; ++leave2) {
-                            world.setBlock(logX + leave, logY + 1, logZ + leave2, AetherExBlocks.VoidLeaves.id);
-                            world.setBlock(logX - leave, logY + 1, logZ + leave2, AetherExBlocks.VoidLeaves.id);
-                            world.setBlock(logX + leave, logY + 1, logZ - leave2, AetherExBlocks.VoidLeaves.id);
-                            world.setBlock(logX - leave, logY + 1, logZ - leave2, AetherExBlocks.VoidLeaves.id);
-                        }
-
-                        world.setBlock(logX, logY + 2, logZ, AetherExBlocks.VoidLeaves.id);
-                    }
-                }
-            }
+        if (random.nextInt(400) != 0)
+            return false;
+        y = random.nextInt(41) + 60;
+        for (int xCheck = -7; xCheck < 7; xCheck++)
+            for (int zCheck = -7; zCheck < 7; zCheck++)
+                for (int yCheck = -5; yCheck < 15; yCheck++)
+                    if (world.getBlockId(x + xCheck, y + yCheck, z + zCheck) != 0)
+                        return false;
+        for (int height = 0; height < 5; height++)
+            for (int xOffset = -height; xOffset <= height; xOffset++)
+                for (int zOffset = -height; zOffset <= height; zOffset++)
+                    if (height < 4)
+                        world.setBlock(x + xOffset, y + height, z + zOffset, AetherBlocks.Holystone.id);
+                    else
+                        world.setBlock(x + xOffset, y + height, z + zOffset, AetherBlocks.Grass.id);
+        for (int yPosition = 0; yPosition <= 5; yPosition += 5)
+            for (int squareX = -1; squareX <= 1; squareX++)
+                for (int squareZ = -1; squareZ <= 1; squareZ++)
+                    world.setBlock(x + squareX, y + 6 + yPosition, z + squareZ, AetherExBlocks.VoidLeaves.id);
+        for (int squareX = -2; squareX <= 2; squareX++)
+            for (int squareZ = -2; squareZ <= 2; squareZ++)
+                world.setBlock(x + squareX, y + 8, z + squareZ, AetherExBlocks.VoidLeaves.id);
+        for (int squareX = -3; squareX <= 3; squareX++)
+            for (int squareZ = -3; squareZ <= 3; squareZ++)
+                if (!((squareX == 3 || squareX == -3) && (squareZ == 2 || squareZ == -2) || (squareZ == 3 || squareZ == -3) && (squareX >= 2 || squareX <= -2)))
+                    world.setBlock(x + squareX, y + 10, z + squareZ, AetherExBlocks.VoidLeaves.id);
+        world.setBlock(x, y + 12, z, AetherExBlocks.VoidLeaves.id);
+        for (int stem = 0; stem < 6; stem++)
+            world.setBlock(x, y + 5 + stem, z, AetherExBlocks.VoidWood.id, 0);
         return true;
     }
 }

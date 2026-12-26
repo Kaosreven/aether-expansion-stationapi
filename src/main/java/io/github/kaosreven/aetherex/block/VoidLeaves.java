@@ -148,17 +148,4 @@ public class VoidLeaves extends TemplateTranslucentBlock {
         this.dropStacks(arg, i, j, k, arg.getBlockMeta(i, j, k));
         arg.setBlock(i, j, k, 0);
     }
-
-    protected int getDroppedItemMeta(int i) {
-        return i & 3;
-    }
-
-    public boolean isOpaque() {
-        return false;
-    }
-
-    public boolean isSideVisible(BlockView iblockaccess, int i, int j, int k, int l) {
-        iblockaccess.getBlockId(i, j, k);
-        return true;
-    }
 }

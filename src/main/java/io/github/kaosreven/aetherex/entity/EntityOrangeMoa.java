@@ -14,10 +14,13 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.world.World;
+import net.modificationstation.stationapi.api.registry.ItemRegistry;
 import net.modificationstation.stationapi.api.server.entity.MobSpawnDataProvider;
+import net.modificationstation.stationapi.api.tag.TagKey;
 import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.HashMap;
+import java.util.List;
 
 import static io.github.kaosreven.aetherex.AetherEx.NAMESPACE;
 
@@ -378,9 +381,10 @@ public class EntityOrangeMoa extends EntityAetherAnimal implements MobSpawnDataP
         } else if (this.saddled) {
             if (entityplayer.inventory.getSelectedItem() != null) {
                 ItemStack upgradeItem = entityplayer.inventory.getSelectedItem();
-                if (upgradeItem.itemId == AetherExItems.MoaArmor.id) {
+                TagKey<Item> moaArmor = TagKey.of(ItemRegistry.KEY, NAMESPACE.id("moa_armor"));
+                if (upgradeItem.isIn(moaArmor)) {
                     AetherExAchievements.giveAchievement(AetherExAchievements.pimpMoa, entityplayer);
-                    this.setArmor(upgradeItem.getDamage());
+                    this.setArmor(getArmorValueFromTag(upgradeItem, moaArmor));
                     entityplayer.inventory.setStack(entityplayer.inventory.selectedSlot, null);
                     return true;
                 }
@@ -471,6 +475,14 @@ public class EntityOrangeMoa extends EntityAetherAnimal implements MobSpawnDataP
     @Override
     public Identifier getHandlerIdentifier() {
         return NAMESPACE.id("OrangeMoa");
+    }
+
+    public int getArmorValueFromTag(ItemStack item, TagKey<Item> LOOT) {
+        List<Item> tagItems = ItemRegistry.INSTANCE.getOrCreateEntryList(LOOT)
+                .stream()
+                .map(entry -> entry.value())
+                .toList();
+        return tagItems.indexOf(item.getItem());
     }
 
     static {

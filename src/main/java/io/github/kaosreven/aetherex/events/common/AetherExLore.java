@@ -53,11 +53,11 @@ public class AetherExLore {
         lores.add(new Lore(AetherExItems.ZaniteShears, "Zanite Shears", "Used for getting", "leaves and other", "cool stuff :)", "", "", "", 2));
         lores.add(new Lore(AetherExItems.OrangeMoaEgg, "Orange Moa Egg", "Used in advanced", "incubator. Orange", "moa can be", "upgraded.", "", "", 2));
         lores.add(new Lore(AetherExItems.GoldenElixir, "Golden Elixir", "Has many uses.", "Use sparingly. This", "is not pog.", "", "", "", 2));
-        lores.add(new Lore(new ItemStack(AetherExItems.MoaArmor, 1, 0), "Iron Moa Armor", "Strong Moa armor.", "I am stronk.", "Stronks = Stonks", "", "", "", 2));
-        lores.add(new Lore(new ItemStack(AetherExItems.MoaArmor, 1, 1), "Golden Moa Armor", "Weakest Moa armor.", "Side note: if it\'s", "like 2050, is Intel", "still releasing 14 NM", "CPUs?", "", 2));
-        lores.add(new Lore(new ItemStack(AetherExItems.MoaArmor, 1, 2), "Diamond Moa Armor", "Strongest Moa", "armor. Does anyone", "actually read these?", "", "", "", 2));
-        lores.add(new Lore(new ItemStack(AetherExItems.MoaArmor, 1, 3), "Zanite Moa Armor", "Strong Moa armor.", "Oh it\'s purple! So", "cute like Meefy-", "Chan! Ok sorry I\'m", "cringe.", "", 2));
-        lores.add(new Lore(new ItemStack(AetherExItems.MoaArmor, 1, 4), "Gravitite Moa Armor", "Strongest Moa", "armor. Also makes", "moa jump higher.", "Proof that la", "cronge will prevail.", "", 2));
+        lores.add(new Lore(AetherExItems.IronMoaArmor, "Iron Moa Armor", "Strong Moa armor.", "I am stronk.", "Stronks = Stonks", "", "", "", 2));
+        lores.add(new Lore(AetherExItems.GoldMoaArmor, "Golden Moa Armor", "Weakest Moa armor.", "Side note: if it\'s", "like 2050, is Intel", "still releasing 14 NM", "CPUs?", "", 2));
+        lores.add(new Lore(AetherExItems.DiamondMoaArmor, "Diamond Moa Armor", "Strongest Moa", "armor. Does anyone", "actually read these?", "", "", "", 2));
+        lores.add(new Lore(AetherExItems.ZaniteMoaArmor, "Zanite Moa Armor", "Strong Moa armor.", "Oh it\'s purple! So", "cute like Meefy-", "Chan! Ok sorry I\'m", "cringe.", "", 2));
+        lores.add(new Lore(AetherExItems.GravititeMoaArmor, "Gravitite Moa Armor", "Strongest Moa", "armor. Also makes", "moa jump higher.", "Proof that la", "cronge will prevail.", "", 2));
         lores.add(new Lore(AetherExItems.VoidTomato, "\u00a7eVoid Tomato", "If it\'s in the void,", "how are you reading", "this? Ok seriously", "it upgrades orange", "moas. Happy? K", "cool.", 2));
         lores.add(new Lore(AetherExItems.GoldenBrew, "\u00a7aGolden Brew", "When the imposter is", "sus, give him this.", "He will be speeedy", "", "", "", 2));
         lores.add(new Lore(AetherExItems.AscendingDisc, "\247bAscending Dawn", "Courtesy of Emile", "van Krieken!", "Dropped by the", "Valkyrie Queen.", "", "", 2));

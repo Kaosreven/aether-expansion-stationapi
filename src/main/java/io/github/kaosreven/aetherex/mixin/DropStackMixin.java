@@ -3,6 +3,7 @@ package io.github.kaosreven.aetherex.mixin;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ToolItem;
 import net.minecraft.world.World;
@@ -17,12 +18,13 @@ import static io.github.kaosreven.aetherex.util.PhoenixDrop.dropSmelted;
 @Mixin(Block.class)
 public class DropStackMixin {
     @Inject(method = "Lnet/minecraft/block/Block;dropStack(Lnet/minecraft/world/World;IIILnet/minecraft/item/ItemStack;)V", at = @At("HEAD"), cancellable = true)
-    private void disablePhoenixDrops(World world, int x, int y, int z, ItemStack itemStack, CallbackInfo ci) {
-        if (FabricLoader.getInstance().getGameInstance() instanceof Minecraft mc) {
-            if (mc.player != null) {
-                if (mc.player.getHand() != null) {
-                    if (mc.player.getHand().getItem() instanceof ToolItem tool) {
-                        if (tool.getMaterial(mc.player.getHand()) == PhoenixTools) {
+    private void aetherex$disablePhoenixDrops(World world, int x, int y, int z, ItemStack itemStack, CallbackInfo ci) {
+        for (Object players : world.players) {
+            if (players instanceof PlayerEntity player) {
+                ItemStack hand = player.getHand();
+                if (hand != null) {
+                    if (hand.getItem() instanceof ToolItem tool) {
+                        if (tool.getMaterial(hand) == PhoenixTools) {
                             if (dropSmelted) ci.cancel();
                         }
                     }

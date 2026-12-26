@@ -7,9 +7,7 @@
   "mixins": [
     "DropStackMixin",
     "PlayerEntityMixin",
-    "CraftingResultSlotMixin",
     "HijackAetherChestLootMixin",
-    "HijackAetherDecorateMixin",
     "ItemCustomReachImplMixin",
     "access.LivingEntityExAccessor",
     "HijackFireMonsterMixin"

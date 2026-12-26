@@ -2,7 +2,7 @@ package io.github.kaosreven.aetherex.block;
 
 import com.matthewperiut.aether.block.Incubator;
 import com.matthewperiut.aether.blockentity.container.ContainerIncubator;
-import io.github.kaosreven.aetherex.blockentity.block.BlockEntityAdvancedIncubator;
+import io.github.kaosreven.aetherex.block.blockentity.BlockEntityAdvancedIncubator;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.world.World;

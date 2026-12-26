@@ -71,11 +71,11 @@ public class AetherExCreativeListener {
         add(HalloweenBag,1);
         add(HalloweenBag,2);
         add(GoldenBrew);
-        add(MoaArmor,0);
-        add(MoaArmor,1);
-        add(MoaArmor,2);
-        add(MoaArmor,3);
-        add(MoaArmor,4);
+        add(IronMoaArmor);
+        add(GoldMoaArmor);
+        add(DiamondMoaArmor);
+        add(ZaniteMoaArmor);
+        add(GravititeMoaArmor);
         add(PurpleCape);
         add(PinkCape);
         add(OrangeCape);

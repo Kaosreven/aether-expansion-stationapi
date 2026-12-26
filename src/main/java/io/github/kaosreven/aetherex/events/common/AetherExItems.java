@@ -1,6 +1,7 @@
 package io.github.kaosreven.aetherex.events.common;
 
 import com.matthewperiut.aether.item.accessory.ItemMoreArmor;
+import com.matthewperiut.aether.item.misc.ItemAetherRecord;
 import io.github.kaosreven.aetherex.item.accessory.*;
 import io.github.kaosreven.aetherex.item.misc.*;
 import io.github.kaosreven.aetherex.item.tool.*;
@@ -57,6 +58,11 @@ public class AetherExItems {
     public static Item GoldenBrew;
     public static Item GoldenElixir;
     public static Item MoaArmor;
+    public static Item IronMoaArmor;
+    public static Item GoldMoaArmor;
+    public static Item DiamondMoaArmor;
+    public static Item ZaniteMoaArmor;
+    public static Item GravititeMoaArmor;
     public static Item ResurrectionPendant;
     public static Item CloudsDisc;
     public static Item LabyrinthDisc;
@@ -87,7 +93,11 @@ public class AetherExItems {
 
         Candy = (new ItemCandy(NAMESPACE.id("candy"), 3, false));
         HalloweenBag = (new ItemHalloweenBag(NAMESPACE.id("halloween_bag")));
-        MoaArmor = (new ItemMoaArmor(NAMESPACE.id("moa_armor")));
+        IronMoaArmor = (new TemplateItem(NAMESPACE.id("iron_moa_armor")).setMaxCount(1));
+        GoldMoaArmor = (new TemplateItem(NAMESPACE.id("gold_moa_armor")).setMaxCount(1));
+        DiamondMoaArmor = (new TemplateItem(NAMESPACE.id("diamond_moa_armor")).setMaxCount(1));
+        ZaniteMoaArmor = (new TemplateItem(NAMESPACE.id("zanite_moa_armor")).setMaxCount(1));
+        GravititeMoaArmor = (new TemplateItem(NAMESPACE.id("gravitite_moa_armor")).setMaxCount(1));
         OrangeMoaEgg = (new ItemOrangeMoaEgg(NAMESPACE.id("orange_moa_egg")));
 
         AerCape = (new ItemAerCape(NAMESPACE.id("aer_cape"), 0, "aetherex:stationapi/textures/other/AerCape.png", 5));
@@ -128,12 +138,12 @@ public class AetherExItems {
 
         //Music Discs
         //CloudsDisc = new AetherExRecordItem(Identifier.of(MOD_ID, "clouds_disc"), "aetherex:clouds", "Emile Van Krieken - Clouds").setTranslationKey(MOD_ID, "clouds_disc");
-        LabyrinthDisc = new AetherExRecordItem(NAMESPACE.id("labyrinth_disc"), "aetherex:labyrinthsvengeance", "Emile Van Krieken - Labyrinth's Vengeance");
-        ApproachesDisc = new AetherExRecordItem(NAMESPACE.id("approaches_disc"), "aetherex:approaches", "Emile Van Krieken - Approaches");
-        CrepusculumDisc = new AetherExRecordItem(NAMESPACE.id("crepusculum_disc"), "aetherex:crepusculum", "Emile Van Krieken - Crepusculum");
-        BriseDisc = new AetherExRecordItem(NAMESPACE.id("brise_disc"), "aetherex:brise", "Emile Van Krieken - Brise");
-        AscendingDisc = new AetherExRecordItem(NAMESPACE.id("ascending_disc"), "aetherex:ascendingdawn", "Emile Van Krieken - Ascending Dawn");
-        LightNightDisc = new AetherExRecordItem(NAMESPACE.id("light_night_disc"), "aetherex:alightinthenight", "Emile Van Krieken - A Light in the Night");
+        LabyrinthDisc = new ItemAetherRecord(NAMESPACE.id("labyrinth_disc"), "aetherex:labyrinthsvengeance", "Emile Van Krieken - Labyrinth's Vengeance");
+        ApproachesDisc = new ItemAetherRecord(NAMESPACE.id("approaches_disc"), "aetherex:approaches", "Emile Van Krieken - Approaches");
+        CrepusculumDisc = new ItemAetherRecord(NAMESPACE.id("crepusculum_disc"), "aetherex:crepusculum", "Emile Van Krieken - Crepusculum");
+        BriseDisc = new ItemAetherRecord(NAMESPACE.id("brise_disc"), "aetherex:brise", "Emile Van Krieken - Brise");
+        AscendingDisc = new ItemAetherRecord(NAMESPACE.id("ascending_disc"), "aetherex:ascendingdawn", "Emile Van Krieken - Ascending Dawn");
+        LightNightDisc = new ItemAetherRecord(NAMESPACE.id("light_night_disc"), "aetherex:alightinthenight", "Emile Van Krieken - A Light in the Night");
 
         //unfinished
         SentryShield = (new ItemSentryShield(NAMESPACE.id("sentry_shield"), 0, 0, 6));

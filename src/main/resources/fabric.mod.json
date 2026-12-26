@@ -39,6 +39,7 @@
       "${maven_group}.${mod_id}.events.common.AetherExRecipes",
       "${maven_group}.${mod_id}.events.common.AetherExEntities",
       "${maven_group}.${mod_id}.achievement.AetherExAchievements",
+      "${maven_group}.${mod_id}.events.common.AetherExChunkListener",
       "${maven_group}.${mod_id}.events.common.AetherExResourcePack"
     ],
     "stationapi:event_bus_client": [

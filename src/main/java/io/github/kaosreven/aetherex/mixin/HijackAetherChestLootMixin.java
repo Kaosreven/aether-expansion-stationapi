@@ -64,7 +64,7 @@ public class HijackAetherChestLootMixin {
             case 14:
                 return new ItemStack(AetherExItems.GoldenElixir, random.nextInt(3)+1);
             case 15:
-                return new ItemStack(AetherExItems.MoaArmor, 1, 1);
+                return new ItemStack(AetherExItems.GoldMoaArmor, 1);
             case 16:
                 if (random.nextInt(15) == 0) {
                     return new ItemStack(AetherExItems.LabyrinthDisc);
@@ -142,7 +142,7 @@ public class HijackAetherChestLootMixin {
             case 15:
                 return new ItemStack(AetherExItems.GoldenElixir, random.nextInt(3)+1);
             case 16:
-                return new ItemStack(AetherExItems.MoaArmor, 1, 1);
+                return new ItemStack(AetherExItems.GoldMoaArmor, 1);
             case 17:
                 if (random.nextInt(15) == 0) {
                     return new ItemStack(AetherExItems.ApproachesDisc);

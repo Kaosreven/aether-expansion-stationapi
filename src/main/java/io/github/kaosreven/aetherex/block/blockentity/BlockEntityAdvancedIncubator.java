@@ -1,4 +1,4 @@
-package io.github.kaosreven.aetherex.blockentity.block;
+package io.github.kaosreven.aetherex.block.blockentity;
 
 import com.matthewperiut.aether.achievement.AetherAchievements;
 import com.matthewperiut.aether.block.AetherBlocks;
