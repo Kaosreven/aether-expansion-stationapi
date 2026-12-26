@@ -39,22 +39,20 @@ public class ItemJebHammer extends ItemGenericAetherPaxel {
     public ItemStack use(ItemStack stack, World world, PlayerEntity user) {
         if(FabricLoader.INSTANCE.getEnvironmentType() == EnvType.CLIENT && world.isRemote) return stack;
         NbtCompound nbtCompound = stack.getStationNbt();
-        areaMode = nbtCompound.getBoolean("areaMode");
-        if (areaMode) user.sendMessage("Area mode disabled");
+        if (nbtCompound.getBoolean("areaMode")) user.sendMessage("Area mode disabled");
         else user.sendMessage("Area mode enabled");
-        areaMode = !areaMode;
-        nbtCompound.putBoolean("areaMode", areaMode);
+        nbtCompound.putBoolean("areaMode", !nbtCompound.getBoolean("areaMode"));
         return stack;
     }
 
     @Override
     public boolean postMine(ItemStack stack, int blockId, int x, int y, int z, LivingEntity miner) {
+        areaMode = stack.getStationNbt().getBoolean("areaMode");
         if (!areaMode && luckyRandomReady) {
-            Block toBreak = BlockRegistry.INSTANCE.get(blockId);
-            int Dropped = toBreak.getDroppedItemId(0, null);
             if (blockId == AetherBlocks.AmbrosiumOre.id || blockId == AetherBlocks.ZaniteOre.id || blockId == AetherBlocks.GravititeOre.id) {
                 int next = (new Random()).nextInt(20);
                 if(next == 1 || next == 2 || next == 3) {
+                    int Dropped = BlockRegistry.INSTANCE.get(blockId).getDroppedItemId(0, null);
                     ItemEntity result = new ItemEntity(miner.world, x, y, z, new ItemStack(Dropped, 1, 0));
                     miner.world.spawnEntity(result);
                     luckyRandomTick = 0;
@@ -67,63 +65,62 @@ public class ItemJebHammer extends ItemGenericAetherPaxel {
         return true;
     }
 
-    @Override
-    public void inventoryTick(ItemStack stack, World world, Entity entity, int i, boolean flag) {
-        NbtCompound nbtCompound = stack.getStationNbt();
-        if (areaMode != nbtCompound.getBoolean("areaMode")) areaMode = nbtCompound.getBoolean("areaMode");
-    }
-
     private void areaModeHandling(ItemStack stack, int x, int y, int z, LivingEntity miner) {
         World world = miner.world;
-        int pitch = MathHelper.floor((double)miner.pitch);
-        int rot = MathHelper.floor((double)(miner.yaw * 4.0F / 360.0F) + 0.5D) & 3;
         if(!world.isRemote) {
             if(!areaMode) {
                 stack.damage(1, miner);
             } else {
-                stack.damage(5, miner);
-                if(pitch < 60 && pitch > -60) {
-                    if(rot == 0 || rot == 2) {
-                        this.breakBlockAt(x, y + 1, z, miner);
-                        this.breakBlockAt(x - 1, y + 1, z, miner);
-                        this.breakBlockAt(x + 1, y + 1, z, miner);
-                        this.breakBlockAt(x - 1, y, z, miner);
-                        this.breakBlockAt(x + 1, y, z, miner);
-                        this.breakBlockAt(x + 1, y - 1, z, miner);
-                        this.breakBlockAt(x - 1, y - 1, z, miner);
-                        this.breakBlockAt(x, y - 1, z, miner);
-                    }
+                int pitch = MathHelper.floor((double)miner.pitch);
+                int rot = MathHelper.floor((double)(miner.yaw * 4.0F / 360.0F) + 0.5D) & 3;
+                if (!miner.isSneaking()) {
+                    stack.damage(5, miner);
+                    if (pitch < 60 && pitch > -60) {
+                        if (rot == 0 || rot == 2) {
+                            this.breakBlockAt(x, y + 1, z, world);
+                            this.breakBlockAt(x - 1, y + 1, z, world);
+                            this.breakBlockAt(x + 1, y + 1, z, world);
+                            this.breakBlockAt(x - 1, y, z, world);
+                            this.breakBlockAt(x + 1, y, z, world);
+                            this.breakBlockAt(x + 1, y - 1, z, world);
+                            this.breakBlockAt(x - 1, y - 1, z, world);
+                            this.breakBlockAt(x, y - 1, z, world);
+                        }
 
-                    if(rot == 1 || rot == 3) {
-                        this.breakBlockAt(x, y, z - 1, miner);
-                        this.breakBlockAt(x, y, z + 1, miner);
-                        this.breakBlockAt(x, y + 1, z - 1, miner);
-                        this.breakBlockAt(x, y + 1, z, miner);
-                        this.breakBlockAt(x, y + 1, z + 1, miner);
-                        this.breakBlockAt(x, y - 1, z + 1, miner);
-                        this.breakBlockAt(x, y - 1, z, miner);
-                        this.breakBlockAt(x, y - 1, z - 1, miner);
-                    }
+                        if (rot == 1 || rot == 3) {
+                            this.breakBlockAt(x, y, z - 1, world);
+                            this.breakBlockAt(x, y, z + 1, world);
+                            this.breakBlockAt(x, y + 1, z - 1, world);
+                            this.breakBlockAt(x, y + 1, z, world);
+                            this.breakBlockAt(x, y + 1, z + 1, world);
+                            this.breakBlockAt(x, y - 1, z + 1, world);
+                            this.breakBlockAt(x, y - 1, z, world);
+                            this.breakBlockAt(x, y - 1, z - 1, world);
+                        }
 
-                } else {
-                    this.breakBlockAt(x + 1, y, z, miner);
-                    this.breakBlockAt(x - 1, y, z, miner);
-                    this.breakBlockAt(x + 1, y, z + 1, miner);
-                    this.breakBlockAt(x - 1, y, z + 1, miner);
-                    this.breakBlockAt(x, y, z + 1, miner);
-                    this.breakBlockAt(x, y, z - 1, miner);
-                    this.breakBlockAt(x + 1, y, z - 1, miner);
-                    this.breakBlockAt(x - 1, y, z - 1, miner);
+                    } else {
+                        this.breakBlockAt(x + 1, y, z, world);
+                        this.breakBlockAt(x - 1, y, z, world);
+                        this.breakBlockAt(x + 1, y, z + 1, world);
+                        this.breakBlockAt(x - 1, y, z + 1, world);
+                        this.breakBlockAt(x, y, z + 1, world);
+                        this.breakBlockAt(x, y, z - 1, world);
+                        this.breakBlockAt(x + 1, y, z - 1, world);
+                        this.breakBlockAt(x - 1, y, z - 1, world);
+                    }
+                }
+                else {
+                    stack.damage(1, miner);
                 }
             }
         }
     }
 
-    private void breakBlockAt(int x, int y, int z, LivingEntity miner) {
-        Block toBreak = miner.world.getBlockState(x, y, z).getBlock();
-        if(areaMode && toBreak != null && toBreak.getHardness() > 0.0F && !miner.world.isRemote) {
-            toBreak.dropStacks(miner.world, x, y, z, miner.world.getBlockMeta(x, y, z));
-            miner.world.setBlock(x, y, z, 0);
+    private void breakBlockAt(int x, int y, int z, World world) {
+        Block toBreak = world.getBlockState(x, y, z).getBlock();
+        if(areaMode && toBreak != null && toBreak.getHardness() > 0.0F && !world.isRemote) {
+            toBreak.dropStacks(world, x, y, z, world.getBlockMeta(x, y, z));
+            world.setBlock(x, y, z, 0);
         }
     }
 }
