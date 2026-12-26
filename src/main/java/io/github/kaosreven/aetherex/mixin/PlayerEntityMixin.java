@@ -87,16 +87,6 @@ public abstract class PlayerEntityMixin {
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void PlayerTickingLoop(CallbackInfo ci) {
-        if (healTick == 100) {
-            healReady = true;
-            healTick = 0;
-            if (!healReadySpoke && !player.world.isRemote) {
-                player.sendMessage("Heal Staff is off cooldown!");
-                healReadySpoke = true;
-            }
-        } else if (!healReady) {
-            ++healTick;
-        }
         if (mineTick == 200) {
             mineReady = true;
         } else if (!mineReady) {
