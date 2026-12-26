@@ -6,7 +6,7 @@ import com.matthewperiut.aether.entity.living.EntityAetherAnimal;
 import com.matthewperiut.aether.item.AetherItems;
 import com.matthewperiut.aether.mixin.access.EntityAccessor;
 import io.github.kaosreven.aetherex.achievement.AetherExAchievements;
-import io.github.kaosreven.aetherex.item.AetherExItems;
+import io.github.kaosreven.aetherex.events.common.AetherExItems;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -19,7 +19,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.HashMap;
 
-import static com.matthewperiut.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aetherex.AetherEx.NAMESPACE;
 
 public class EntityOrangeMoa extends EntityAetherAnimal implements MobSpawnDataProvider, MountInput {
     private float mountForward;
@@ -470,7 +470,7 @@ public class EntityOrangeMoa extends EntityAetherAnimal implements MobSpawnDataP
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("OrangeMoa");
+        return NAMESPACE.id("OrangeMoa");
     }
 
     static {

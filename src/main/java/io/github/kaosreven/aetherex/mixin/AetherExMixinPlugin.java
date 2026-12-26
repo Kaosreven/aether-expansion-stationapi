@@ -1,6 +1,6 @@
 package io.github.kaosreven.aetherex.mixin;
 
-import io.github.kaosreven.aetherex.events.AetherEx;
+import io.github.kaosreven.aetherex.AetherEx;
 import net.fabricmc.loader.api.FabricLoader;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;

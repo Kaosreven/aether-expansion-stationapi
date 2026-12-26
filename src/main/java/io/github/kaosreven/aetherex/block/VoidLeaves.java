@@ -1,6 +1,7 @@
 package io.github.kaosreven.aetherex.block;
 
-import io.github.kaosreven.aetherex.item.AetherExItems;
+import io.github.kaosreven.aetherex.events.common.AetherExBlocks;
+import io.github.kaosreven.aetherex.events.common.AetherExItems;
 import net.minecraft.block.material.Material;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;

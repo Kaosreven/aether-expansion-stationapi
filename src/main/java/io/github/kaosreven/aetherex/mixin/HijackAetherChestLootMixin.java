@@ -3,7 +3,7 @@ package io.github.kaosreven.aetherex.mixin;
 import com.matthewperiut.aether.block.AetherBlocks;
 import com.matthewperiut.aether.block.AetherChest;
 import com.matthewperiut.aether.item.AetherItems;
-import io.github.kaosreven.aetherex.item.AetherExItems;
+import io.github.kaosreven.aetherex.events.common.AetherExItems;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;

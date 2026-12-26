@@ -1,26 +1,21 @@
-package io.github.kaosreven.aetherex.events;
+package io.github.kaosreven.aetherex.events.common;
 
 import com.matthewperiut.aether.block.AetherBlocks;
 import com.matthewperiut.aether.blockentity.block.BlockEntityEnchanter;
 import com.matthewperiut.aether.item.AetherItems;
-import io.github.kaosreven.aetherex.block.AetherExBlocks;
-import io.github.kaosreven.aetherex.item.AetherExItems;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.modificationstation.stationapi.api.event.recipe.RecipeRegisterEvent;
 import net.modificationstation.stationapi.api.recipe.CraftingRegistry;
 
-import java.util.Objects;
-
-import static io.github.kaosreven.aetherex.events.AetherEx.isNFCAddonPresent;
-import static io.github.kaosreven.aetherex.events.AetherEx.isStoneWallPresent;
+import static io.github.kaosreven.aetherex.AetherEx.isNFCAddonPresent;
+import static io.github.kaosreven.aetherex.AetherEx.isStoneWallPresent;
 
 public class AetherExRecipes {
     @EventListener
     public void registerRecipes(RecipeRegisterEvent event) {
-        RecipeRegisterEvent.Vanilla type = RecipeRegisterEvent.Vanilla.fromType(event.recipeId);
-        if (Objects.requireNonNull(type) == RecipeRegisterEvent.Vanilla.CRAFTING_SHAPED) {
+        if (event.recipeId.equals(RecipeRegisterEvent.Vanilla.CRAFTING_SHAPED.type())) {
             CraftingRegistry.addShapedRecipe(new ItemStack(AetherExItems.PinkCape), "XX", "XX", "XX", 'X', new ItemStack(Block.WOOL, 1, 6));
             CraftingRegistry.addShapedRecipe(new ItemStack(AetherExItems.PinkCape), "XX", "XX", "XX", 'X', new ItemStack(Block.WOOL, 1, 2));
             CraftingRegistry.addShapedRecipe(new ItemStack(AetherExItems.PurpleCape), "XX", "XX", "XX", 'X', new ItemStack(Block.WOOL, 1, 10));

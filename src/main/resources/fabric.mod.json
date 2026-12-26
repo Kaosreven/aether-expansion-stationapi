@@ -31,22 +31,21 @@
   "accessWidener": "${mod_id}.accessWidener",
   "entrypoints": {
     "main": [
-      "${maven_group}.${mod_id}.events.AetherEx"
+      "${maven_group}.${mod_id}.AetherEx"
     ],
     "stationapi:event_bus": [
-      "${maven_group}.${mod_id}.item.AetherExItems",
-      "${maven_group}.${mod_id}.block.AetherExBlocks",
-      "${maven_group}.${mod_id}.events.AetherExRecipes",
-      "${maven_group}.${mod_id}.entity.AetherExEntities",
-      "${maven_group}.${mod_id}.blockentity.AetherExBlockEntities",
+      "${maven_group}.${mod_id}.events.common.AetherExItems",
+      "${maven_group}.${mod_id}.events.common.AetherExBlocks",
+      "${maven_group}.${mod_id}.events.common.AetherExRecipes",
+      "${maven_group}.${mod_id}.events.common.AetherExEntities",
       "${maven_group}.${mod_id}.achievement.AetherExAchievements",
-      "${maven_group}.${mod_id}.events.AetherExResourcePack"
+      "${maven_group}.${mod_id}.events.common.AetherExResourcePack"
     ],
     "stationapi:event_bus_client": [
-      "${maven_group}.${mod_id}.client.AetherExTextures",
-      "${maven_group}.${mod_id}.client.gui.AetherExGuis",
-      "${maven_group}.${mod_id}.client.AetherExKeybinds",
-      "${maven_group}.${mod_id}.client.entity.AetherExEntityRenderers"
+      "${maven_group}.${mod_id}.events.client.AetherExTextures",
+      "${maven_group}.${mod_id}.events.client.AetherExGuis",
+      "${maven_group}.${mod_id}.events.client.AetherExKeybinds",
+      "${maven_group}.${mod_id}.events.client.AetherExEntityRenderers"
     ],
     "stationapi:event_bus_server": [
     ],

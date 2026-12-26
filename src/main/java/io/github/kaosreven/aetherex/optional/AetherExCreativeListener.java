@@ -1,10 +1,8 @@
 package io.github.kaosreven.aetherex.optional;
 
-import static io.github.kaosreven.aetherex.block.AetherExBlocks.*;
-import static io.github.kaosreven.aetherex.block.AetherExBlocks.MOD_ID;
-import static io.github.kaosreven.aetherex.events.AetherEx.isNFCAddonPresent;
-import static io.github.kaosreven.aetherex.events.AetherEx.isStoneWallPresent;
-import static io.github.kaosreven.aetherex.item.AetherExItems.*;
+import static io.github.kaosreven.aetherex.AetherEx.*;
+import static io.github.kaosreven.aetherex.events.common.AetherExBlocks.*;
+import static io.github.kaosreven.aetherex.events.common.AetherExItems.*;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
@@ -20,7 +18,7 @@ public class AetherExCreativeListener {
 
     @EventListener
     public void onTabInit(TabRegistryEvent event) {
-        aetherExBlocks = new SimpleTab(MOD_ID.id("aetherExBlocks"), BookshelfOfLore.asItem());
+        aetherExBlocks = new SimpleTab(NAMESPACE.id("aetherExBlocks"), BookshelfOfLore.asItem());
         event.register(aetherExBlocks);
         add(VoidWood);
         add(VoidLeaves);
@@ -58,7 +56,7 @@ public class AetherExCreativeListener {
             add(HellfireWall);
         }
 
-        aetherExItems = new SimpleTab(MOD_ID.id("aetherExItems"), GoldenElixir);
+        aetherExItems = new SimpleTab(NAMESPACE.id("aetherExItems"), GoldenElixir);
         event.register(aetherExItems);
         add(VileEssence);
         add(VoidTomato);

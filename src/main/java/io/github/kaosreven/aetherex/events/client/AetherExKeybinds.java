@@ -1,9 +1,9 @@
-package io.github.kaosreven.aetherex.client;
+package io.github.kaosreven.aetherex.events.client;
 
 import com.periut.accessoryapi.api.helper.AccessoryAccess;
 import io.github.kaosreven.aetherex.entity.EntityOrangeMoa;
 import io.github.kaosreven.aetherex.entity.projectile.EntityFiroBallEx;
-import io.github.kaosreven.aetherex.item.AetherExItems;
+import io.github.kaosreven.aetherex.events.common.AetherExItems;
 import io.github.kaosreven.aetherex.util.Aerplosion;
 import net.fabricmc.loader.api.FabricLoader;
 import net.mine_diver.unsafeevents.listener.EventListener;
@@ -18,7 +18,7 @@ import org.lwjgl.input.Keyboard;
 
 import java.util.List;
 
-import static io.github.kaosreven.aetherex.events.AetherEx.*;
+import static io.github.kaosreven.aetherex.AetherEx.*;
 import static io.github.kaosreven.aetherex.item.accessory.ItemAerCape.jumpsRemaining;
 import static io.github.kaosreven.aetherex.item.accessory.ItemSentryShield.sentryActiveReady;
 import static io.github.kaosreven.aetherex.item.accessory.ItemSentryShield.sentryActiveTick;
@@ -30,7 +30,6 @@ public class AetherExKeybinds {
     public static KeyBinding keyOrangeMoa;
     public static KeyBinding keyFireballMoa;
     public static KeyBinding keySpeedRingToggle;
-    public static KeyBinding keyGainLore;
 
     @EventListener
     public void registerKeyBindings(KeyBindingRegisterEvent event) {

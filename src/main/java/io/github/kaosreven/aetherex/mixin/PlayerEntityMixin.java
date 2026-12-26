@@ -4,7 +4,7 @@ import com.matthewperiut.aether.block.AetherBlocks;
 import com.matthewperiut.aether.entity.living.EntityFireMonster;
 import com.matthewperiut.aether.entity.living.EntitySlider;
 import com.matthewperiut.aether.entity.living.EntityValkyrie;
-import io.github.kaosreven.aetherex.item.AetherExItems;
+import io.github.kaosreven.aetherex.events.common.AetherExItems;
 import io.github.kaosreven.aetherex.util.AccessoryUtils;
 import io.github.kaosreven.aetherex.util.Aerplosion;
 import net.minecraft.block.Block;
@@ -22,15 +22,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Random;
 
-import static io.github.kaosreven.aetherex.events.AetherEx.*;
+import static io.github.kaosreven.aetherex.AetherEx.*;
 import static io.github.kaosreven.aetherex.item.accessory.ItemAerShield.aerShieldRandomReady;
 import static io.github.kaosreven.aetherex.item.accessory.ItemFlameGem.*;
 import static io.github.kaosreven.aetherex.item.accessory.ItemJebShield.jebShieldRandomReady;
 import static io.github.kaosreven.aetherex.item.accessory.ItemLuckyPendant.*;
 import static io.github.kaosreven.aetherex.item.accessory.ItemSentryShield.*;
-import static io.github.kaosreven.aetherex.item.tool.ItemHealingStaff.*;
 import static io.github.kaosreven.aetherex.item.tool.ItemMineFist.*;
-import static io.github.kaosreven.aetherex.item.tool.ItemObsidianSword.*;
 import static io.github.kaosreven.aetherex.item.tool.ItemPhoenixSword.*;
 import static io.github.kaosreven.aetherex.item.tool.ItemUnholyBow.*;
 import static io.github.kaosreven.aetherex.item.tool.ItemUnholySword.*;

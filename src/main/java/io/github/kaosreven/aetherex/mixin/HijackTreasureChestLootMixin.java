@@ -2,7 +2,7 @@ package io.github.kaosreven.aetherex.mixin;
 
 import com.matthewperiut.aether.block.TreasureChest;
 import com.matthewperiut.aether.item.AetherItems;
-import io.github.kaosreven.aetherex.item.AetherExItems;
+import io.github.kaosreven.aetherex.events.common.AetherExItems;
 import net.minecraft.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;

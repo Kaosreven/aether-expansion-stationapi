@@ -1,7 +1,7 @@
 package io.github.kaosreven.aetherex.item.tool;
 
 import com.matthewperiut.aether.entity.living.EntityValkyrie;
-import io.github.kaosreven.aetherex.item.AetherExItems;
+import io.github.kaosreven.aetherex.events.common.AetherExItems;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ToolMaterial;
@@ -10,7 +10,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.Random;
 
-import static io.github.kaosreven.aetherex.events.AetherEx.isHal;
+import static io.github.kaosreven.aetherex.AetherEx.isHal;
 import static io.github.kaosreven.aetherex.item.accessory.ItemLuckyPendant.luckyRandomReady;
 
 public class ItemVileBlade extends TemplateSwordItem {

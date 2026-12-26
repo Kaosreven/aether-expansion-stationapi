@@ -1,7 +1,7 @@
 package io.github.kaosreven.aetherex.world.gen.feature;
 
 import com.matthewperiut.aether.block.AetherBlocks;
-import io.github.kaosreven.aetherex.block.AetherExBlocks;
+import io.github.kaosreven.aetherex.events.common.AetherExBlocks;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.Feature;
 

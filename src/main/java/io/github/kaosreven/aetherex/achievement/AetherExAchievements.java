@@ -1,22 +1,20 @@
 package io.github.kaosreven.aetherex.achievement;
 
-import io.github.kaosreven.aetherex.block.AetherExBlocks;
-import io.github.kaosreven.aetherex.item.AetherExItems;
+import io.github.kaosreven.aetherex.events.common.AetherExBlocks;
+import io.github.kaosreven.aetherex.events.common.AetherExItems;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.minecraft.achievement.Achievement;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.modificationstation.stationapi.api.event.achievement.AchievementRegisterEvent;
-import net.modificationstation.stationapi.api.mod.entrypoint.Entrypoint;
 import net.modificationstation.stationapi.api.template.achievement.AchievementTemplate;
-import net.modificationstation.stationapi.api.util.Namespace;
 
 import java.util.ArrayList;
 
+import static io.github.kaosreven.aetherex.AetherEx.NAMESPACE;
+
 public class AetherExAchievements {
-    @Entrypoint.Namespace
-    public static Namespace NAMESPACE;
 
     public static int acOff = 900;
 

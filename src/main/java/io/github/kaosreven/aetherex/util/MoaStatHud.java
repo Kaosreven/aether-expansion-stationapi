@@ -3,12 +3,11 @@ package io.github.kaosreven.aetherex.util;
 import io.github.kaosreven.aetherex.entity.EntityOrangeMoa;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.gui.hud.InGameHud;
 
 import java.text.DecimalFormat;
 import java.util.HashMap;
 
-import static io.github.kaosreven.aetherex.events.AetherEx.moaGuiToogle;
+import static io.github.kaosreven.aetherex.AetherEx.moaGuiToogle;
 
 public class MoaStatHud {
     public static HashMap<Integer, String> armorMap = new HashMap<>();

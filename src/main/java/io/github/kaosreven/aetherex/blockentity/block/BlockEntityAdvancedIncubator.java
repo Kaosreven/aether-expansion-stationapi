@@ -8,7 +8,7 @@ import com.matthewperiut.aether.item.AetherItems;
 import com.matthewperiut.aether.util.MoaColor;
 import io.github.kaosreven.aetherex.achievement.AetherExAchievements;
 import io.github.kaosreven.aetherex.entity.EntityOrangeMoa;
-import io.github.kaosreven.aetherex.item.AetherExItems;
+import io.github.kaosreven.aetherex.events.common.AetherExItems;
 import io.github.kaosreven.aetherex.optional.AetherExConfig;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.Inventory;

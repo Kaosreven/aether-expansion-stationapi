@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import static io.github.kaosreven.aetherex.item.AetherExItems.PhoenixTools;
+import static io.github.kaosreven.aetherex.events.common.AetherExItems.PhoenixTools;
 import static io.github.kaosreven.aetherex.util.PhoenixDrop.dropSmelted;
 
 @Mixin(Block.class)

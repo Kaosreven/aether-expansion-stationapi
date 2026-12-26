@@ -11,7 +11,7 @@ import net.modificationstation.stationapi.api.server.entity.HasTrackingParameter
 import net.modificationstation.stationapi.api.util.Identifier;
 import net.modificationstation.stationapi.api.util.TriState;
 
-import static io.github.kaosreven.aetherex.entity.AetherExEntities.MOD_ID;
+import static io.github.kaosreven.aetherex.AetherEx.NAMESPACE;
 
 @HasTrackingParameters(trackingDistance = 50, sendVelocity = TriState.TRUE, updatePeriod = 1)
 public class EntityUnholySwordDart extends EntityDartPoison {
@@ -58,6 +58,6 @@ public class EntityUnholySwordDart extends EntityDartPoison {
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("UnholySwordDart");
+        return NAMESPACE.id("UnholySwordDart");
     }
 }

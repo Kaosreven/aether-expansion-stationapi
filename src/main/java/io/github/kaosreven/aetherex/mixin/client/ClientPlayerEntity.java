@@ -1,7 +1,7 @@
 package io.github.kaosreven.aetherex.mixin.client;
 
 import io.github.kaosreven.aetherex.achievement.AetherExAchievements;
-import io.github.kaosreven.aetherex.item.AetherExItems;
+import io.github.kaosreven.aetherex.events.common.AetherExItems;
 import io.github.kaosreven.aetherex.util.AccessoryUtils;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;

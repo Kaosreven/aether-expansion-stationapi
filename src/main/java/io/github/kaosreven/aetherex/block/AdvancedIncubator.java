@@ -9,13 +9,13 @@ import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.gui.screen.container.GuiHelper;
 import net.modificationstation.stationapi.api.util.Identifier;
 
-import static io.github.kaosreven.aetherex.blockentity.AetherExBlockEntities.MOD_ID;
+import static io.github.kaosreven.aetherex.AetherEx.NAMESPACE;
 
 public class AdvancedIncubator extends Incubator {
     public static int topTexture;
     public static int sideTexture;
 
-    protected AdvancedIncubator(Identifier blockID) {
+    public AdvancedIncubator(Identifier blockID) {
         super(blockID);
     }
 
@@ -32,7 +32,7 @@ public class AdvancedIncubator extends Incubator {
     public boolean onUse(World world, int i, int j, int k, PlayerEntity player) {
         if (!world.isRemote) {
             BlockEntityAdvancedIncubator blockEntityAdvancedIncubator = (BlockEntityAdvancedIncubator) world.getBlockEntity(i, j, k);
-            GuiHelper.openGUI(player, MOD_ID.id("advanced_incubator"), blockEntityAdvancedIncubator, new ContainerIncubator(player.inventory, blockEntityAdvancedIncubator));
+            GuiHelper.openGUI(player, NAMESPACE.id("advanced_incubator"), blockEntityAdvancedIncubator, new ContainerIncubator(player.inventory, blockEntityAdvancedIncubator));
         }
         return true;
     }

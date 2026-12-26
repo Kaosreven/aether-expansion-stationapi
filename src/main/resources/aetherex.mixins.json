@@ -8,7 +8,6 @@
     "DropStackMixin",
     "PlayerEntityMixin",
     "CraftingResultSlotMixin",
-    "HijackTreasureChestLootMixin",
     "HijackAetherChestLootMixin",
     "HijackAetherDecorateMixin",
     "ItemCustomReachImplMixin",
@@ -20,7 +19,6 @@
   ],
   "client": [
     "client.AetherJumpHudMixin",
-    "client.HijackAetherAchievementsMixin",
     "client.ClientPlayerEntity",
     "HijackAetherGuiMixin",
     "HijackLoreBookMixin"

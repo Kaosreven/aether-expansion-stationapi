@@ -1,7 +1,7 @@
 package io.github.kaosreven.aetherex.mixin;
 
 import io.github.kaosreven.aetherex.achievement.AetherExAchievements;
-import io.github.kaosreven.aetherex.block.AetherExBlocks;
+import io.github.kaosreven.aetherex.events.common.AetherExBlocks;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.screen.slot.CraftingResultSlot;

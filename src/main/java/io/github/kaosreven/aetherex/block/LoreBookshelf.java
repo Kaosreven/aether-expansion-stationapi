@@ -20,7 +20,7 @@ public class LoreBookshelf extends TemplateBlockWithEntity {
     public static int topTexture;
     public static int sideTexture;
 
-    protected LoreBookshelf(Identifier blockID) {
+    public LoreBookshelf(Identifier blockID) {
         super(blockID, Material.WOOD);
     }
 

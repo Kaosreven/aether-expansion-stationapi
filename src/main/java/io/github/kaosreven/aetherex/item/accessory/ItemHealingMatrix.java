@@ -3,7 +3,7 @@ package io.github.kaosreven.aetherex.item.accessory;
 import com.matthewperiut.aether.item.accessory.ItemMoreArmor;
 import com.periut.accessoryapi.api.PlayerExtraHP;
 import com.periut.accessoryapi.api.helper.AccessoryAccess;
-import io.github.kaosreven.aetherex.item.AetherExItems;
+import io.github.kaosreven.aetherex.events.common.AetherExItems;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.modificationstation.stationapi.api.util.Identifier;

@@ -1,12 +1,10 @@
-package io.github.kaosreven.aetherex.events;
+package io.github.kaosreven.aetherex.events.common;
 
 import static com.matthewperiut.aether.client.gui.GuiLore.Lore;
 import static com.matthewperiut.aether.client.gui.GuiLore.lores;
-import static io.github.kaosreven.aetherex.events.AetherEx.isNFCAddonPresent;
-import static io.github.kaosreven.aetherex.events.AetherEx.isStoneWallPresent;
+import static io.github.kaosreven.aetherex.AetherEx.isNFCAddonPresent;
+import static io.github.kaosreven.aetherex.AetherEx.isStoneWallPresent;
 
-import io.github.kaosreven.aetherex.block.AetherExBlocks;
-import io.github.kaosreven.aetherex.item.AetherExItems;
 import net.minecraft.item.ItemStack;
 
 @SuppressWarnings("UnnecessaryUnicodeEscape")
