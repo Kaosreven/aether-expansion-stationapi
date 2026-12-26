@@ -1,5 +1,6 @@
 package io.github.kaosreven.aetherex.achievement;
 
+import com.matthewperiut.aether.achievement.AetherACPage;
 import io.github.kaosreven.aetherex.events.common.AetherExBlocks;
 import io.github.kaosreven.aetherex.events.common.AetherExItems;
 import net.fabricmc.api.EnvType;
@@ -17,6 +18,7 @@ import net.modificationstation.stationapi.api.template.achievement.AchievementTe
 import net.modificationstation.stationapi.api.util.SideUtil;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static io.github.kaosreven.aetherex.AetherEx.NAMESPACE;
 
@@ -26,7 +28,7 @@ public class AetherExAchievements {
 
     // Achievement Page
     public static AetherExAchievementPage achievementPage;
-    public static final ArrayList<Achievement> ACHIEVEMENTS = new ArrayList<>();
+    public static List<Achievement> ACHIEVEMENTS;
 
     // Achievements
     public static Achievement pimpMoa;
@@ -55,14 +57,14 @@ public class AetherExAchievements {
 
     @EventListener
     public void registerAchievements(AchievementRegisterEvent event) {
+        ACHIEVEMENTS = event.achievements;
         evolution = create("evolution", AetherExItems.OrangeMoaEgg,0,0, null);
         pimpMoa = create("pimpMoa", AetherExItems.GoldenElixir, 2, 0, evolution);
         secondChance = create("secondChance", AetherExItems.ResurrectionPendant, 0, 2, null);
         knowledge = create("knowledge", AetherExBlocks.BookshelfOfLore.asItem(), 0, -2, null);
-
-        achievementPage = new AetherExAchievementPage(NAMESPACE.id("aetherex"));
-        event.achievements.addAll(AetherExAchievements.ACHIEVEMENTS);
-        achievementPage.addAchievements(AetherExAchievements.ACHIEVEMENTS.toArray(Achievement[]::new));
+        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT) {
+            AetherExAchievementPage.register(evolution, pimpMoa, secondChance, knowledge);
+        }
     }
 
     @EventListener

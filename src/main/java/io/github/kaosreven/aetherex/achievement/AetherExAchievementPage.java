@@ -1,15 +1,24 @@
 package io.github.kaosreven.aetherex.achievement;
 
+import com.matthewperiut.aether.achievement.AetherACPage;
 import com.matthewperiut.aether.block.AetherBlocks;
+import net.minecraft.achievement.Achievement;
 import net.modificationstation.stationapi.api.client.gui.screen.achievement.AchievementPage;
 import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.Random;
 
+import static io.github.kaosreven.aetherex.AetherEx.NAMESPACE;
+
 public class AetherExAchievementPage extends AchievementPage {
 
     public AetherExAchievementPage(Identifier id) {
         super(id);
+    }
+
+    public static void register(net.minecraft.achievement.Achievement... achievements) {
+        AetherExAchievementPage achievementPage = new AetherExAchievementPage(NAMESPACE.id("aetherex"));
+        achievementPage.addAchievements(achievements);
     }
 
     @Override
