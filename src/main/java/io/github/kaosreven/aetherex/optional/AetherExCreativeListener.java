@@ -11,7 +11,6 @@ import paulevs.bhcreative.api.CreativeTab;
 import paulevs.bhcreative.api.SimpleTab;
 import paulevs.bhcreative.registry.TabRegistryEvent;
 
-
 public class AetherExCreativeListener {
     public static CreativeTab aetherExBlocks;
     public static CreativeTab aetherExItems;
@@ -55,6 +54,12 @@ public class AetherExCreativeListener {
             add(AngelicWall);
             add(HellfireWall);
         }
+        add(Gingerbread);
+        add(CandyCaneGreen);
+        add(CandyCaneRed);
+        add(Present, 0);
+        add(Present, 1);
+        add(Present, 2);
 
         aetherExItems = new SimpleTab(NAMESPACE.id("aetherExItems"), GoldenElixir);
         event.register(aetherExItems);
@@ -108,10 +113,25 @@ public class AetherExCreativeListener {
         add(UnholySword);
         add(UnholyBow);
         add(ValkyrieRing);
+        add(SantaHelmet);
+        add(SantaChestplate);
+        add(SantaLeggings);
+        add(SantaBoots);
+        add(SantaGloves);
+        add(ChristmasCape);
+        add(CandyCaneSword);
+        add(PresentItem, 0);
+        add(PresentItem, 1);
+        add(PresentItem, 2);
+        add(PresentItem, 3);
     }
 
     private static void add(Block block) {
         aetherExBlocks.addItem(new ItemStack(block));
+    }
+
+    private static void add(Block block, int damage) {
+        aetherExBlocks.addItem(new ItemStack(block, 1, damage));
     }
 
     private static void add(Item item) {

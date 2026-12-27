@@ -102,5 +102,23 @@ public class AetherExLore {
             lores.add(new Lore(AetherExBlocks.AngelicWall, "Angelic Wall", "I tried to make", "the wall laugh.", "It cracked.", "", "", "", 2));
             lores.add(new Lore(AetherExBlocks.HellfireWall, "Hellfire Wall", "I was going to", "tell you a joke", "about a tall fence...", "but you probably", "wouldn't get over it.", "", 2));
         }
+        lores.add(new Lore(AetherExItems.SantaHelmet, "\u00a7bSanta\'s Hat", "Dress as santa!", "", "", "", "", "", 0));
+        lores.add(new Lore(AetherExItems.SantaChestplate, "\u00a7bSanta\'s Jacket", "Dress as santa!", "", "", "", "", "", 0));
+        lores.add(new Lore(AetherExItems.SantaLeggings, "\u00a7bSanta\'s Pants", "Dress as santa!", "", "", "", "", "", 0));
+        lores.add(new Lore(AetherExItems.SantaBoots, "\u00a7bSanta\'s Boots", "Dress as santa!", "", "", "", "", "", 0));
+        lores.add(new Lore(AetherExItems.SantaGloves, "\u00a7bSanta\'s Gloves", "Dress as santa!", "", "", "", "", "", 0));
+        lores.add(new Lore(AetherExItems.ChristmasCape, "\u00a7bChristmas Cape", "Dress as santa!", "", "", "", "", "", 0));
+        lores.add(new Lore(AetherExItems.CandyCaneSword, "\u00a7aCandy Cane Sword", "Looks like smoked", "meat. Don\'t eat your", "sword!", "", "", "", 0));
+        lores.add(new Lore(AetherExBlocks.CandyCaneGreen, "Green Candy Cane", "Chow said ciao. Can", "confirm.", "", "", "", "", 0));
+        lores.add(new Lore(AetherExBlocks.CandyCaneRed, "Red Candy Cane", "Why is there no", "yellow candy cane :(", "", "", "", "", 0));
+        lores.add(new Lore(AetherExBlocks.Gingerbread, "Gingerbread Block", "Go to:", "X: 4324", "Y: 66", "Z: 5440", "on the server for", "a suprise :D", 0));
+        lores.add(new Lore(new ItemStack(AetherExBlocks.Present, 1, 1), "Red Present", "IT\'S RED! JUST LIKE", "MR KRABS!", "", "", "", "", 0));
+        lores.add(new Lore(new ItemStack(AetherExBlocks.Present, 1, 2), "Yellow Present", "IT\'S YELLOW! JUST", "LIKE SPONGEBOB!", "", "", "", "", 0));
+        lores.add(new Lore(new ItemStack(AetherExBlocks.Present, 1, 3), "Green Present", "Squidward is kinda", "green.", "", "", "", "", 0));
+        lores.add(new Lore(AetherExBlocks.ChristmasLeaves, "Christmas Leaves", "Made from 75%", "smoked meat.", "", "", "", "", 0));
+        lores.add(new Lore(new ItemStack(AetherExItems.PresentItem, 1, 0), "\u00a7bPresent", "Limited time item!", "Hide it from the", "grinch.", "", "", "", 0));
+        lores.add(new Lore(new ItemStack(AetherExItems.PresentItem, 1, 1), "\u00a7bPresent", "Limited time item!", "Hide it from the", "grinch.", "", "", "", 0));
+        lores.add(new Lore(new ItemStack(AetherExItems.PresentItem, 1, 2), "\u00a7bPresent", "Limited time item!", "Hide it from the", "grinch.", "", "", "", 0));
+        lores.add(new Lore(new ItemStack(AetherExItems.PresentItem, 1, 3), "\u00a7bPresent", "Limited time item!", "Hide it from the", "grinch.", "", "", "", 0));
     }
 }

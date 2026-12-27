@@ -27,6 +27,8 @@
     "aetherex:angelic_lit_plate",
     "aetherex:hellfire_plate",
     "aetherex:hellfire_lit_plate",
+    "aetherex:candy_cane_green",
+    "aetherex:candy_cane_red",
     {
       "id": "aetherex:holystone_wall",
       "required": false

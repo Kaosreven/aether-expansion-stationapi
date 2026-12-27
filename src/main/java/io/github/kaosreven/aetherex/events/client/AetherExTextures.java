@@ -1,17 +1,11 @@
 package io.github.kaosreven.aetherex.events.client;
 
-import com.matthewperiut.aether.block.AetherBlocks;
-import com.matthewperiut.aether.block.DungeonBlock;
-import com.matthewperiut.aether.block.Holystone;
+import com.matthewperiut.aether.block.*;
 import com.matthewperiut.aether.client.texture.AetherTextures;
 import io.github.kaosreven.aetherex.block.*;
-import io.github.kaosreven.aetherex.events.common.AetherExBlocks;
-import io.github.kaosreven.aetherex.events.common.AetherExItems;
-import io.github.kaosreven.aetherex.item.misc.ItemBaseMoaStaff;
-import io.github.kaosreven.aetherex.item.misc.ItemCandy;
-import io.github.kaosreven.aetherex.item.misc.ItemHalloweenBag;
-import io.github.kaosreven.aetherex.item.tool.ItemHealingStaff;
-import io.github.kaosreven.aetherex.item.tool.ItemPhoenixSword;
+import io.github.kaosreven.aetherex.events.common.*;
+import io.github.kaosreven.aetherex.item.misc.*;
+import io.github.kaosreven.aetherex.item.tool.*;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.modificationstation.stationapi.api.client.event.texture.TextureRegisterEvent;
 import net.modificationstation.stationapi.api.client.texture.atlas.Atlases;
@@ -22,7 +16,6 @@ import static io.github.kaosreven.aetherex.AetherEx.isNFCAddonPresent;
 
 public class AetherExTextures {
     public static int Shield;
-    public static int MoaEgg;
 
     @EventListener
     public static void registerTextures(TextureRegisterEvent event) {
@@ -63,11 +56,21 @@ public class AetherExTextures {
             AetherExBlocks.HellfireLitSlab.textureId = DungeonBlock.sprGoldLit;
             AetherExBlocks.AerogelSlab.textureId = AetherBlocks.Aerogel.textureId;
         }
+
+        AetherExBlocks.Gingerbread.textureId = terrain.addTexture(NAMESPACE.id("block/christmas/Gingerbread")).index;
+        AetherExBlocks.CandyCaneGreen.textureId = terrain.addTexture(NAMESPACE.id("block/christmas/CandyCaneGreen")).index;
+        AetherExBlocks.CandyCaneRed.textureId = terrain.addTexture(NAMESPACE.id("block/christmas/CandyCaneRed")).index;
+        ChristmasLeaves.spr = AetherExBlocks.ChristmasLeaves.textureId = terrain.addTexture(NAMESPACE.id("block/christmas/ChristmasLeaves")).index;
+        Present.sprTop1 = terrain.addTexture(NAMESPACE.id("block/christmas/PresentRedTB")).index;
+        Present.sprTop2 = terrain.addTexture(NAMESPACE.id("block/christmas/PresentYellowTB")).index;
+        Present.sprTop3 = terrain.addTexture(NAMESPACE.id("block/christmas/PresentGreenTB")).index;
+        Present.sprSide1 = terrain.addTexture(NAMESPACE.id("block/christmas/PresentRedSide")).index;
+        Present.sprSide2 = terrain.addTexture(NAMESPACE.id("block/christmas/PresentYellowSide")).index;
+        Present.sprSide3 = terrain.addTexture(NAMESPACE.id("block/christmas/PresentGreenSide")).index;
     }
 
     public static void setItemTextures(ExpandableAtlas items) {
         Shield = items.addTexture(NAMESPACE.id("item/Shield")).index;
-        MoaEgg = items.addTexture(NAMESPACE.id("item/MoaEgg")).index;
 
         AetherExItems.PurpleCape.setTextureId(AetherTextures.CapeTexture);
         AetherExItems.PinkCape.setTextureId(AetherTextures.CapeTexture);
@@ -102,7 +105,7 @@ public class AetherExTextures {
         AetherExItems.DiamondMoaArmor.setTexture(NAMESPACE.id("item/DiamondMoaArmor"));
         AetherExItems.ZaniteMoaArmor.setTexture(NAMESPACE.id("item/ZaniteMoaArmor"));
         AetherExItems.GravititeMoaArmor.setTexture(NAMESPACE.id("item/GravititeMoaArmor"));
-        AetherExItems.OrangeMoaEgg.setTextureId(MoaEgg);
+        AetherExItems.OrangeMoaEgg.setTexture(NAMESPACE.id("item/OrangeMoaEgg"));
         AetherExItems.UnholyArrow.setTexture(NAMESPACE.id("item/UnholyArrow"));
 
         AetherExItems.JebHammer.setTexture(NAMESPACE.id("item/HammerOfJeb"));
@@ -123,7 +126,6 @@ public class AetherExTextures {
         AetherExItems.PhoenixPick.setTexture(NAMESPACE.id("item/PhoenixPickaxe"));
         AetherExItems.PhoenixAxe.setTexture(NAMESPACE.id("item/PhoenixAxe"));
         AetherExItems.PhoenixShovel.setTexture(NAMESPACE.id("item/PhoenixShovel"));
-        AetherExItems.PhoenixSword.setTexture(NAMESPACE.id("item/animations/PhoenixFlameAnim"));
         ItemPhoenixSword.PhoenixSwordTexture = items.addTexture(NAMESPACE.id("item/PhoenixSword")).index;
         ItemPhoenixSword.PhoenixAnimTexture = items.addTexture(NAMESPACE.id("item/animations/PhoenixFlameAnim")).index;
         AetherExItems.SentryShield.setTexture(NAMESPACE.id("item/SentryShield"));
@@ -138,7 +140,17 @@ public class AetherExTextures {
         AetherExItems.BriseDisc.setTexture(NAMESPACE.id("item/discs/DiscBrise"));
         AetherExItems.AscendingDisc.setTexture(NAMESPACE.id("item/discs/DiscAscending"));
         AetherExItems.LightNightDisc.setTexture(NAMESPACE.id("item/discs/DiscLightNight"));
+
+        AetherExItems.ChristmasCape.setTexture(NAMESPACE.id("item/christmas/ChristmasCape"));
+        AetherExItems.SantaHelmet.setTexture(NAMESPACE.id("item/christmas/SantaHelmet"));
+        AetherExItems.SantaChestplate.setTexture(NAMESPACE.id("item/christmas/SantaChestplate"));
+        AetherExItems.SantaLeggings.setTexture(NAMESPACE.id("item/christmas/SantaLeggings"));
+        AetherExItems.SantaBoots.setTexture(NAMESPACE.id("item/christmas/SantaBoots"));
+        AetherExItems.CandyCaneSword.setTexture(NAMESPACE.id("item/christmas/CandyCaneSword"));
+        ItemPresent.present1 = items.addTexture(NAMESPACE.id("item/christmas/Present1")).index;
+        ItemPresent.present2 = items.addTexture(NAMESPACE.id("item/christmas/Present2")).index;
+        ItemPresent.present3 = items.addTexture(NAMESPACE.id("item/christmas/Present3")).index;
+        ItemPresent.present4 = items.addTexture(NAMESPACE.id("item/christmas/Present4")).index;
+        AetherExItems.SantaGloves.setTexture(NAMESPACE.id("item/christmas/SantaGloves"));
     }
-
-
 }

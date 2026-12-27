@@ -2,6 +2,7 @@ package io.github.kaosreven.aetherex.block;
 
 import com.matthewperiut.aether.block.AetherBlocks;
 import com.matthewperiut.aether.block.UtilSkyroot;
+import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -12,26 +13,25 @@ import net.modificationstation.stationapi.api.util.Identifier;
 import java.util.Random;
 
 public class VoidLog extends TemplateBlock {
-    private static final Random rand = new Random();
     public static int sprTop;
     public static int sprSide;
 
     public VoidLog(Identifier identifier) {
         super(identifier, sprSide, Material.WOOD);
+        setHardness(2.0F);
+        setSoundGroup(Block.WOOD_SOUND_GROUP);
     }
 
-    public int getTexture(int i) {
-        if (i == 1) {
+    @Override
+    public int getTexture(int side) {
+        if (side == 1) {
             return sprTop;
         } else {
-            return i == 0 ? sprTop : sprSide;
+            return side == 0 ? sprTop : sprSide;
         }
     }
 
-    public int getDroppedItemCount(Random random) {
-        return 1;
-    }
-
+    @Override
     public int getDroppedItemId(int blockMeta, Random random) {
         return AetherBlocks.Log.asItem().id;
     }

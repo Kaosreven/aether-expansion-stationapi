@@ -20,6 +20,7 @@ public class ItemCandy extends TemplateFoodItem {
         this.setHasSubtypes(true);
     }
 
+    @Override
     public int getTextureId(int damage) {
         return switch (damage) {
             case 1 -> candy2;
@@ -33,9 +34,5 @@ public class ItemCandy extends TemplateFoodItem {
         --itemstack.count;
         entityplayer.heal(this.healAmount);
         return itemstack;
-    }
-
-    public int getHealAmount() {
-        return this.healAmount;
     }
 }

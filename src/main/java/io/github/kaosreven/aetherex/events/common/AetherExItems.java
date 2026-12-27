@@ -1,5 +1,6 @@
 package io.github.kaosreven.aetherex.events.common;
 
+import com.matthewperiut.aether.item.accessory.ItemCape;
 import com.matthewperiut.aether.item.accessory.ItemMoreArmor;
 import com.matthewperiut.aether.item.misc.ItemAetherRecord;
 import io.github.kaosreven.aetherex.item.accessory.*;
@@ -13,6 +14,7 @@ import net.modificationstation.stationapi.api.item.tool.ToolLevel;
 import net.modificationstation.stationapi.api.item.tool.ToolMaterialFactory;
 import net.modificationstation.stationapi.api.template.item.TemplateItem;
 import net.modificationstation.stationapi.api.template.item.TemplateShearsItem;
+import net.modificationstation.stationapi.api.template.item.TemplateSwordItem;
 
 import static com.matthewperiut.aether.util.MoaColor.getColour;
 import static io.github.kaosreven.aetherex.AetherEx.NAMESPACE;
@@ -57,7 +59,6 @@ public class AetherExItems {
     public static Item VoidTomato;
     public static Item GoldenBrew;
     public static Item GoldenElixir;
-    public static Item MoaArmor;
     public static Item IronMoaArmor;
     public static Item GoldMoaArmor;
     public static Item DiamondMoaArmor;
@@ -74,6 +75,15 @@ public class AetherExItems {
     public static Item ZaniteShears;
     public static Item ObsidianSword;
     public static Item GoldenLeather;
+
+    public static Item CandyCaneSword;
+    public static Item SantaHelmet;
+    public static Item SantaChestplate;
+    public static Item SantaLeggings;
+    public static Item SantaBoots;
+    public static Item SantaGloves;
+    public static Item ChristmasCape;
+    public static Item PresentItem;
 
 
     public static final ToolMaterial MineFistTool = ToolMaterialFactory.create("MineFist", 3, 3000, 10.0F, 2);
@@ -98,16 +108,16 @@ public class AetherExItems {
         DiamondMoaArmor = (new TemplateItem(NAMESPACE.id("diamond_moa_armor")).setMaxCount(1));
         ZaniteMoaArmor = (new TemplateItem(NAMESPACE.id("zanite_moa_armor")).setMaxCount(1));
         GravititeMoaArmor = (new TemplateItem(NAMESPACE.id("gravitite_moa_armor")).setMaxCount(1));
-        OrangeMoaEgg = (new ItemOrangeMoaEgg(NAMESPACE.id("orange_moa_egg")));
+        OrangeMoaEgg = (new TemplateItem(NAMESPACE.id("orange_moa_egg")));
 
-        AerCape = (new ItemAerCape(NAMESPACE.id("aer_cape"), 0, "aetherex:stationapi/textures/other/AerCape.png", 5));
-        PurpleCape = (new ItemCape(NAMESPACE.id("purple_cape"), 0, "aetherex:stationapi/textures/other/PurpleCape.png", 5, 5445265, false));
-        PinkCape = (new ItemCape(NAMESPACE.id("pink_cape"), 0, "aetherex:stationapi/textures/other/PinkCape.png", 5, 9705348, false));
-        OrangeCape = (new ItemCape(NAMESPACE.id("orange_cape"), 0, "aetherex:stationapi/textures/other/OrangeCape.png", 5, 13395456, false));
-        BrownCape = (new ItemCape(NAMESPACE.id("brown_cape"), 0, "aetherex:stationapi/textures/other/BrownCape.png", 5, 6237199, false));
-        LimeCape = (new ItemCape(NAMESPACE.id("lime_cape"), 0, "aetherex:stationapi/textures/other/GreenCape.png", 5, '\ued18', false));
-        BlackCape = (new ItemCape(NAMESPACE.id("black_cape"), 0, "aetherex:stationapi/textures/other/BlackCape.png", 5, 2562843, false));
-        HalloweenCape = (new ItemCape(NAMESPACE.id("halloween_cape"), 0, "aetherex:stationapi/textures/other/HalloweenCape.png", 5));
+        AerCape = (new ItemAerCape(NAMESPACE.id("aer_cape"), 0, "aetherex:stationapi/textures/armor/cape/AerCape.png", 5));
+        PurpleCape = (new ItemCape(NAMESPACE.id("purple_cape"), 0, "aetherex:stationapi/textures/armor/cape/PurpleCape.png", 5, 5445265, false));
+        PinkCape = (new ItemCape(NAMESPACE.id("pink_cape"), 0, "aetherex:stationapi/textures/armor/cape/PinkCape.png", 5, 9705348, false));
+        OrangeCape = (new ItemCape(NAMESPACE.id("orange_cape"), 0, "aetherex:stationapi/textures/armor/cape/OrangeCape.png", 5, 13395456, false));
+        BrownCape = (new ItemCape(NAMESPACE.id("brown_cape"), 0, "aetherex:stationapi/textures/armor/cape/BrownCape.png", 5, 6237199, false));
+        LimeCape = (new ItemCape(NAMESPACE.id("lime_cape"), 0, "aetherex:stationapi/textures/armor/cape/GreenCape.png", 5, '\ued18', false));
+        BlackCape = (new ItemCape(NAMESPACE.id("black_cape"), 0, "aetherex:stationapi/textures/armor/cape/BlackCape.png", 5, 2562843, false));
+        HalloweenCape = (new ItemCape(NAMESPACE.id("halloween_cape"), 0, "aetherex:stationapi/textures/armor/cape/HalloweenCape.png", 5));
         SpeedRing = (new ItemMoreArmor(NAMESPACE.id("speed_ring"), 0, 0, 8, 2359040));
         HealMatrix = (new ItemHealingMatrix(NAMESPACE.id("healing_matrix"), 0, 0, 7));
         FlameGem = (new ItemFlameGem(NAMESPACE.id("flame_gem"), 0, 0, 7));
@@ -147,5 +157,14 @@ public class AetherExItems {
 
         //unfinished
         SentryShield = (new ItemSentryShield(NAMESPACE.id("sentry_shield"), 0, 0, 6));
+
+        SantaHelmet = new SantaArmorItem(NAMESPACE.id("santa_helmet"), 2, 0);
+        SantaChestplate = new SantaArmorItem(NAMESPACE.id("santa_chestplate"), 2, 1);
+        SantaLeggings = new SantaArmorItem(NAMESPACE.id("santa_leggings"), 2, 2);
+        SantaBoots = new SantaArmorItem(NAMESPACE.id("santa_boots"), 2, 3);
+        ChristmasCape = (new ItemCape(NAMESPACE.id("christmas_cape"), 0, "aetherex:stationapi/textures/armor/cape/ChristmasCape.png", 5));
+        CandyCaneSword = (new TemplateSwordItem(NAMESPACE.id("candy_cane_sword"), UnholySwordTool)).setMaxDamage(2000);
+        PresentItem = (new ItemPresent(NAMESPACE.id("present_item")));
+        SantaGloves = (new ItemGloves(NAMESPACE.id("santa_gloves"), 0, "aetherex:stationapi/textures/armor/SantaGloves.png", 10)).setMaxDamage(30);
     }
 }

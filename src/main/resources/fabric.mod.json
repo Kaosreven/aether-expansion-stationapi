@@ -64,6 +64,6 @@
   ],
   "depends": {
     "minecraft": "1.0.0-beta.7.3",
-    "aether": ">=1.6.0"
+    "aether": ">=1.7.0"
   }
 }

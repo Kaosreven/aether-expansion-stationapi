@@ -48,6 +48,23 @@ tile.@.hellfire_lit_wall.name=Hellfire Light Wall
 tile.@.holystone_furnace.name=Holystone Furnace
 tile.@.holystone_furnace_lit.name=Holystone Furnace
 
+
+tile.@.gingerbread.name=Gingerbread Block
+tile.@.candy_cane_green.name=Green Candy Cane
+tile.@.candy_cane_red.name=Red Candy Cane
+tile.@.christmas_leaves.name=Christmas Leaves
+tile.@.present0.name=Red Present
+tile.@.present1.name=Yellow Present
+tile.@.present2.name=Green Present
+item.@.santa_helmet.name=\u00a7bSanta\'s Hat
+item.@.santa_chestplate.name=\u00a7bSanta\'s Jacket
+item.@.santa_leggings.name=\u00a7bSanta\'s Pants
+item.@.santa_boots.name=\u00a7bSanta\'s Boots
+item.@.santa_gloves.name=\u00a7bSanta\'s Gloves
+item.@.present_item.name=\u00a7bPresent
+item.@.christmas_cape.name=\u00a7bChristmas Cape
+item.@.candy_cane_sword.name=\u00a7aCandy Cane Sword
+
 # Items
 ## Accessories
 item.@.purple_cape.name=Purple Cape
@@ -74,11 +91,11 @@ item.@.halloween_bag1.name=\u00A7aRare Halloween Bag
 item.@.halloween_bag2.name=\u00A7aLegendary Halloween Bag
 
 ## Moa armor
-item.@.moa_armor0.name=Iron Moa Armor
-item.@.moa_armor1.name=Golden Moa Armor
-item.@.moa_armor2.name=Diamond Moa Armor
-item.@.moa_armor3.name=Zanite Moa Armor
-item.@.moa_armor4.name=Gravitite Moa Armor
+item.@.iron_moa_armor.name=Iron Moa Armor
+item.@.gold_moa_armor.name=Golden Moa Armor
+item.@.diamond_moa_armor.name=Diamond Moa Armor
+item.@.zanite_moa_armor.name=Zanite Moa Armor
+item.@.gravitite_moa_armor.name=Gravitite Moa Armor
 
 ## Tools
 item.@.jeb_hammer.name=\u00A7bHammer of Jeb

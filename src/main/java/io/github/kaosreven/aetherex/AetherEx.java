@@ -22,6 +22,7 @@ public class AetherEx implements ModInitializer {
     public static final Namespace NAMESPACE = Namespace.resolve();
     public static Logger LOGGER = LogManager.getLogger("AetherEx");
     public static boolean isHal;
+    public static boolean isXmas;
     public static boolean speedRingToggle = true;
     public static boolean shieldToggle = true;
     public static boolean moaGuiToogle = false;
@@ -34,6 +35,7 @@ public class AetherEx implements ModInitializer {
             AetherExLore.registerLore();
         }
         isHal();
+        isXmas();
         if (isHal) {
             CraftingRegistry.addShapedRecipe(new ItemStack(AetherExItems.VileSword), "XXX", "XYX", "XXX", 'X', AetherExItems.VileEssence, 'Y', Item.GOLDEN_SWORD);
             BlockEntityEnchanter.addEnchantment(new ItemStack(Block.SOUL_SAND, 1), new ItemStack(AetherExItems.VileEssence, 1), 2500);
@@ -47,6 +49,16 @@ public class AetherEx implements ModInitializer {
         isHal = day >= 18 && day <= 31 && month == 9;
         if(AetherExConfig.CONFIG.forceHal) {
             isHal = true;
+        }
+    }
+
+    private void isXmas() {
+        Calendar cal = Calendar.getInstance();
+        int day = cal.get(5);
+        int month = cal.get(2);
+        isXmas = (day >= 24 && day <= 31 && month == 12) || (day >= 1 && day <= 6 && month == 1);
+        if(AetherExConfig.CONFIG.forceXmas) {
+            isXmas = true;
         }
     }
 }

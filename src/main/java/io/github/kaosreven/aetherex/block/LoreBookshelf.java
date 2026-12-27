@@ -1,6 +1,7 @@
 package io.github.kaosreven.aetherex.block;
 
 import com.matthewperiut.aether.blockentity.container.ContainerLore;
+import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.world.World;
@@ -16,6 +17,8 @@ public class LoreBookshelf extends TemplateBlock {
 
     public LoreBookshelf(Identifier blockID) {
         super(blockID, Material.WOOD);
+        setHardness(2.0F);
+        setSoundGroup(Block.WOOD_SOUND_GROUP);
     }
 
     @Override

@@ -1,6 +1,5 @@
 package io.github.kaosreven.aetherex.achievement;
 
-import com.matthewperiut.aether.achievement.AetherACPage;
 import io.github.kaosreven.aetherex.events.common.AetherExBlocks;
 import io.github.kaosreven.aetherex.events.common.AetherExItems;
 import net.fabricmc.api.EnvType;
@@ -17,7 +16,6 @@ import net.modificationstation.stationapi.api.event.container.slot.ItemUsedInCra
 import net.modificationstation.stationapi.api.template.achievement.AchievementTemplate;
 import net.modificationstation.stationapi.api.util.SideUtil;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static io.github.kaosreven.aetherex.AetherEx.NAMESPACE;
@@ -27,7 +25,6 @@ public class AetherExAchievements {
     public static int acOff = 900;
 
     // Achievement Page
-    public static AetherExAchievementPage achievementPage;
     public static List<Achievement> ACHIEVEMENTS;
 
     // Achievements

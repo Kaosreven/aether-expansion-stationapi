@@ -8,6 +8,9 @@ public class AetherExConfig {
         @ConfigEntry(name = "Should the Halloween event always be enabled", requiresRestart = true)
         public Boolean forceHal = false;
 
+        @ConfigEntry(name = "Should the Christmas event always be enabled", requiresRestart = true)
+        public Boolean forceXmas = false;
+
         @ConfigEntry(name = "Heal amount for weak heal staff", requiresRestart = true)
         public Integer weakHeal = 6;
 

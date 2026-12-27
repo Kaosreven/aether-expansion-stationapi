@@ -1,10 +1,7 @@
 package io.github.kaosreven.aetherex.events.common;
 
 import com.slainlight.stonewall.block.WallBlock;
-import io.github.kaosreven.aetherex.block.AdvancedIncubator;
-import io.github.kaosreven.aetherex.block.LoreBookshelf;
-import io.github.kaosreven.aetherex.block.VoidLeaves;
-import io.github.kaosreven.aetherex.block.VoidLog;
+import io.github.kaosreven.aetherex.block.*;
 import io.github.kaosreven.aetherex.block.template.*;
 import io.github.kaosreven.aetherex.block.blockentity.BlockEntityAdvancedIncubator;
 import net.mine_diver.unsafeevents.listener.EventListener;
@@ -13,6 +10,7 @@ import net.minecraft.block.PressurePlateActivationRule;
 import net.minecraft.block.material.Material;
 import net.modificationstation.stationapi.api.event.block.entity.BlockEntityRegisterEvent;
 import net.modificationstation.stationapi.api.event.registry.BlockRegistryEvent;
+import net.modificationstation.stationapi.api.template.block.TemplateBlock;
 
 import static io.github.kaosreven.aetherex.AetherEx.*;
 
@@ -60,12 +58,18 @@ public class AetherExBlocks {
     public static Block AngelicWall;
     public static Block HellfireWall;
 
+    public static Block CandyCaneGreen;
+    public static Block CandyCaneRed;
+    public static Block Gingerbread;
+    public static Block ChristmasLeaves;
+    public static Block Present;
+
     @EventListener
     public void registerBlocks(BlockRegistryEvent event) {
-        VoidWood = (new VoidLog(NAMESPACE.id("void_log"))).setHardness(2.0F).setSoundGroup(Block.WOOD_SOUND_GROUP);
+        VoidWood = (new VoidLog(NAMESPACE.id("void_log")));
         VoidLeaves = (new VoidLeaves(NAMESPACE.id("void_leaves"))).setHardness(0.2F).setOpacity(1).setSoundGroup(Block.DIRT_SOUND_GROUP);
         AdvancedIncubator = (new AdvancedIncubator(NAMESPACE.id("advanced_incubator"))).setHardness(2.0F);
-        BookshelfOfLore = (new LoreBookshelf(NAMESPACE.id("lore_bookshelf"))).setHardness(2.0F).setSoundGroup(Block.WOOD_SOUND_GROUP);
+        BookshelfOfLore = (new LoreBookshelf(NAMESPACE.id("lore_bookshelf")));
 
         if (!isNFCAddonPresent) {
             SkyrootStairs = (new StairsBlockTemplate(NAMESPACE.id("skyroot_stairs"), Block.PLANKS).setHardness(2.0F).setResistance(5.0F).setSoundGroup(Block.WOOD_SOUND_GROUP));
@@ -108,6 +112,12 @@ public class AetherExBlocks {
             AngelicWall = (new WallBlock(NAMESPACE.id("angelic_wall"), Material.STONE).setHardness(0.5F).setSoundGroup(Block.STONE_SOUND_GROUP));
             HellfireWall = (new WallBlock(NAMESPACE.id("hellfire_wall"), Material.STONE).setHardness(0.5F).setSoundGroup(Block.STONE_SOUND_GROUP));
         }
+
+        Gingerbread = (new TemplateBlock(NAMESPACE.id("gingerbread"), Material.WOOD).setHardness(1.5F).setSoundGroup(Block.WOOD_SOUND_GROUP));
+        CandyCaneGreen = (new TemplateBlock(NAMESPACE.id("candy_cane_green"), Material.GLASS).setHardness(1.5F).setSoundGroup(Block.GLASS_SOUND_GROUP));
+        CandyCaneRed = (new TemplateBlock(NAMESPACE.id("candy_cane_red"), Material.GLASS).setHardness(1.5F).setSoundGroup(Block.GLASS_SOUND_GROUP));
+        ChristmasLeaves = (new ChristmasLeaves(NAMESPACE.id("christmas_leaves")));
+        Present = (new Present(NAMESPACE.id("present")));
     }
 
     @EventListener
